@@ -1,0 +1,12 @@
+<%# A toast: rendered for flash (layout), by ApplicationController#toast_stream, by JobNotifier.toast and cloned by the
+    JS toast() from the layout's templates. %>
+<div data-controller="base--flash"
+     class="pointer-events-auto flex items-start gap-3 w-96 max-w-[calc(100vw-2rem)]
+            rounded-xl border px-4 py-3 shadow-lg ring-1 ring-black/5 dark:ring-white/10 <%= tailwind_class_for(type) %>"
+     role="alert">
+  <span class="flex-1 text-sm font-medium pt-0.5" data-toast-message><%= message %></span>
+  <button type="button"
+          data-action="click->base--flash#close"
+          class="shrink-0 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition text-lg leading-none mt-0.5 cursor-pointer"
+          aria-label="Close">&times;</button>
+</div>

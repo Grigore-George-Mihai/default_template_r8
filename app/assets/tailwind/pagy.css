@@ -1,0 +1,59 @@
+/* ── Pagy pagination ──────────────────────────────────────────────────────
+   Colors track the active palette via the same --color-gray-* tokens
+   theme.css remaps (slate/zinc/neutral/stone). The active page is
+   pinned to slate-700 so the accent stays consistent across palettes.
+   ───────────────────────────────────────────────────────────────────────── */
+nav.pagy {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+nav.pagy a,
+nav.pagy a[aria-disabled="true"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.375rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+nav.pagy a:not([aria-disabled]) {
+  color: var(--color-gray-600);
+  text-decoration: none;
+}
+
+nav.pagy a:not([aria-disabled]):hover {
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-900);
+}
+
+nav.pagy a[aria-current="page"] {
+  background-color: var(--color-slate-700);
+  color: #fff;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+nav.pagy a[aria-disabled="true"]:not([aria-current]) {
+  color: var(--color-gray-300);
+  cursor: not-allowed;
+}
+
+/* Dark mode — fires when a non-light data-theme is active */
+html[data-theme]:not([data-theme="light"]) nav.pagy a:not([aria-disabled]) {
+  color: var(--color-gray-400);
+}
+
+html[data-theme]:not([data-theme="light"]) nav.pagy a:not([aria-disabled]):hover {
+  background-color: var(--color-gray-700);
+  color: var(--color-gray-50);
+}
+
+html[data-theme]:not([data-theme="light"]) nav.pagy a[aria-disabled="true"]:not([aria-current]) {
+  color: var(--color-gray-600);
+}

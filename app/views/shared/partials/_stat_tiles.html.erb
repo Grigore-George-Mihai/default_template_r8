@@ -1,0 +1,9 @@
+<%# Headline number tiles. Locals: tiles ([[label, value], ...]), grid (column classes). %>
+<div class="grid <%= grid %> gap-3">
+  <% tiles.each do |label, value| %>
+    <div class="bg-(--bg-surface) rounded-xl border border-(--ui-border) shadow-sm px-4 py-3 space-y-1">
+      <p class="text-xs text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wide"><%= label %></p>
+      <p class="text-2xl font-bold text-gray-900 dark:text-white tabular-nums"><%= value %></p>
+    </div>
+  <% end %>
+</div>

@@ -1,40 +1,25 @@
-<div class="w-full max-w-md">
-  <h1 class="text-2xl font-semibold tracking-tight text-center text-gray-900">
-    Resend confirmation instructions
-  </h1>
-  <p class="mt-1 text-center text-sm text-gray-500">
-    Enter your email and we’ll resend your confirmation instructions
-  </p>
+<% content_for :title, "Resend confirmation instructions" %>
 
-  <div class="mt-4">
-    <%= render "devise/shared/error_messages", resource: resource %>
-  </div>
+<div class="flex flex-1 items-center justify-center">
+  <div class="w-full max-w-md">
+    <h1 class="text-2xl font-semibold tracking-tight text-center text-gray-900 dark:text-white">Resend confirmation instructions</h1>
+    <p class="mt-1 text-center text-sm text-gray-500 dark:text-gray-400">Enter your email and we'll send the confirmation link again</p>
 
-  <div class="mt-6 rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
-    <%= form_for(resource,
-                 as: resource_name,
-                 url: confirmation_path(resource_name),
-                 html: { method: :post, class: "space-y-5" }) do |f| %>
+    <div class="mt-6 bg-(--bg-surface) rounded-xl border border-(--ui-border) shadow-sm p-6">
+      <%= form_with(model: resource, as: resource_name, url: confirmation_path(resource_name), method: :post, class: "space-y-5") do |f| %>
+        <%= render "shared/partials/form_errors", errors: resource.errors, inline: %i[email] %>
 
-      <div>
-        <%= f.label :email, class: "block text-sm font-medium text-gray-700" %>
-        <%= f.email_field :email,
-                          autofocus: true,
-                          autocomplete: "email",
-                          value: (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email),
-                          placeholder: "you@example.com",
-                          class: "mt-1 block w-full rounded-xl border-0 bg-white px-3 py-2.5 text-gray-900
-                      ring-1 ring-inset ring-gray-300 placeholder:text-gray-400
-                      focus:outline-none focus:ring-2 focus:ring-indigo-600" %>
-      </div>
+        <div>
+          <%= f.label :email, class: "field-label" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", value: (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email), placeholder: "you@example.com",
+                                    class: "field-input" %>
+          <%= f.field_error(:email) %>
+        </div>
 
-      <%= f.submit "Resend confirmation instructions",
-                   class: "w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow
-                   hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2" %>
-    <% end %>
-  </div>
+        <%= f.submit "Resend Confirmation Instructions", class: "btn-primary w-full" %>
+      <% end %>
+    </div>
 
-  <div class="mt-4 text-center text-sm text-gray-600">
-    <%= render "devise/shared/links" %>
+    <div class="mt-4"><%= render "devise/shared/links" %></div>
   </div>
 </div>

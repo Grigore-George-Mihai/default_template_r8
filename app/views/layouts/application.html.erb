@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html>
+<%# The user's palette (User#theme, theme.css); application.js carries it over Turbo page swaps. %>
+<html data-theme="<%= user_signed_in? ? current_user.theme : "light" %>">
   <head>
-    <title><%= content_for(:title) || "Default Template R8" %></title>
+    <%# Pages set only their own name (content_for :title); the app name follows it. %>
+    <title><%= [content_for(:title), "Default Template R8"].compact_blank.join(" · ") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Default Template R8">
@@ -23,11 +25,27 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="min-h-svh md:min-h-dvh flex flex-col overflow-x-hidden bg-gray-100">
-    <%= render 'layouts/partials/flash_messages' %>
+  <body class="min-h-svh md:min-h-dvh flex flex-col overflow-x-hidden bg-(--bg-page) dark:text-gray-100">
     <%= render "layouts/partials/header" %>
 
-    <main class="flex-1 grid place-items-center px-4 sm:px-6 lg:px-8 py-2 md:py-4">
+    <%# Sidekiq jobs send toasts here (JobNotifier.toast). %>
+    <%= turbo_stream_from current_user, JobNotifier::STREAM if user_signed_in? %>
+    <%# Permanent, so a toast survives a Turbo page swap or refresh; toasts only ever arrive by append. Top right, under
+        the sticky header and below its menus. %>
+    <div id="toasts" data-turbo-permanent
+         class="fixed top-16 right-4 z-20 flex flex-col gap-2 pointer-events-none"></div>
+    <% flash.each do |type, message| %>
+      <%= toast_stream(message: message, type: type) %>
+    <% end %>
+    <% %i[success notice info alert error warning].each do |type| %>
+      <template data-toast-template-type="<%= type %>">
+        <%= render "shared/toast", type: type, message: "" %>
+      </template>
+    <% end %>
+
+    <%# One container for every page, the same box as the header and footer. Pages pick a width tier inside it:
+        wide max-w-screen-xl (lists, dashboards), narrow max-w-screen-md (forms, show pages), auth max-w-md. %>
+    <main class="flex-1 flex flex-col w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
       <%= yield %>
     </main>
 

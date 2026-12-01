@@ -73,4 +73,28 @@ RSpec.describe "Users::Registrations", type: :request do
       end
     end
   end
+
+  describe "PUT /users" do
+    let(:user) { create(:user) }
+
+    before { sign_in user }
+
+    it "saves the time zone and runs later requests in it" do
+      put user_registration_path, params: { user: { time_zone: "Bucharest", current_password: user.password } }
+      expect(user.reload.time_zone).to eq("Bucharest")
+
+      allow(Time).to receive(:use_zone).and_call_original
+      get root_path
+
+      expect(Time).to have_received(:use_zone).with(ActiveSupport::TimeZone["Bucharest"])
+    end
+
+    it "rejects an unknown time zone" do
+      put user_registration_path, params: { user: { time_zone: "Mars/Olympus", current_password: user.password } }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.parsed_body).to have_field_error("user[time_zone]", "is not a recognized time zone")
+      expect(user.reload.time_zone).to eq("UTC")
+    end
+  end
 end

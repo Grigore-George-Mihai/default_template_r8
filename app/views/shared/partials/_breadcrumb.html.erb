@@ -1,0 +1,11 @@
+<%# crumbs: [[label, path], …]; a crumb without a path is plain text (e.g. the current group). %>
+<nav class="mb-2 text-sm text-gray-500 dark:text-gray-400" aria-label="Breadcrumb">
+  <% crumbs.each_with_index do |(label, path), index| %>
+    <% if index.positive? %><span aria-hidden="true">/</span><% end %>
+    <% if path %>
+      <%= link_to label, path, class: "hover:text-gray-900 dark:hover:text-white" %>
+    <% else %>
+      <span><%= label %></span>
+    <% end %>
+  <% end %>
+</nav>

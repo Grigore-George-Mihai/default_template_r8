@@ -1,100 +1,178 @@
-<div class="w-full max-w-lg mx-auto">
-  <h2 class="text-2xl font-semibold tracking-tight text-gray-900 text-center">
-    Edit <%= resource_name.to_s.humanize %>
-  </h2>
-  <p class="mt-1 text-center text-sm text-gray-500">
-    Update your account details below
-  </p>
+<% content_for :title, "Profile" %>
 
-  <%= render "devise/shared/error_messages", resource: resource %>
+<%# base--theme applies a palette at once and saves it (PATCH /users/theme), outside the account form. %>
+<div class="w-full max-w-screen-xl mx-auto" data-controller="base--theme">
 
-  <div class="mt-6 rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
-    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "space-y-5" }) do |f| %>
-
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <div>
-          <%= f.label :first_name, class: "block text-sm font-medium text-gray-700" %>
-          <%= f.text_field :first_name, autocomplete: "given-name",
-                           placeholder: "John",
-                           class: "mt-1 block w-full rounded-xl border-0 bg-white px-3 py-2.5 text-gray-900
-                        ring-1 ring-inset ring-gray-300 placeholder:text-gray-400
-                        focus:outline-none focus:ring-2 focus:ring-indigo-600" %>
-        </div>
-
-        <div>
-          <%= f.label :last_name, class: "block text-sm font-medium text-gray-700" %>
-          <%= f.text_field :last_name, autocomplete: "family-name",
-                           placeholder: "Doe",
-                           class: "mt-1 block w-full rounded-xl border-0 bg-white px-3 py-2.5 text-gray-900
-                        ring-1 ring-inset ring-gray-300 placeholder:text-gray-400
-                        focus:outline-none focus:ring-2 focus:ring-indigo-600" %>
-        </div>
-      </div>
-
-      <div>
-        <%= f.label :email, class: "block text-sm font-medium text-gray-700" %>
-        <%= f.email_field :email, autofocus: true, autocomplete: "email",
-                          class: "mt-1 block w-full rounded-xl border-0 bg-white px-3 py-2.5 text-gray-900
-                      ring-1 ring-inset ring-gray-300 placeholder:text-gray-400
-                      focus:outline-none focus:ring-2 focus:ring-indigo-600" %>
-      </div>
-
-      <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-        <p class="text-sm text-gray-600">
-          Currently waiting confirmation for:
-          <span class="font-medium text-gray-900"><%= resource.unconfirmed_email %></span>
-        </p>
-      <% end %>
-
-      <div>
-        <%= f.label :password, class: "block text-sm font-medium text-gray-700" %>
-        <p class="text-xs text-gray-500">Leave blank if you don’t want to change it</p>
-        <%= f.password_field :password, autocomplete: "new-password",
-                             class: "mt-1 block w-full rounded-xl border-0 bg-white px-3 py-2.5 text-gray-900
-                      ring-1 ring-inset ring-gray-300 placeholder:text-gray-400
-                      focus:outline-none focus:ring-2 focus:ring-indigo-600" %>
-        <% if @minimum_password_length %>
-          <p class="mt-1 text-xs text-gray-500"><%= @minimum_password_length %> characters minimum</p>
-        <% end %>
-      </div>
-
-      <div>
-        <%= f.label :password_confirmation, class: "block text-sm font-medium text-gray-700" %>
-        <%= f.password_field :password_confirmation, autocomplete: "new-password",
-                             class: "mt-1 block w-full rounded-xl border-0 bg-white px-3 py-2.5 text-gray-900
-                      ring-1 ring-inset ring-gray-300 placeholder:text-gray-400
-                      focus:outline-none focus:ring-2 focus:ring-indigo-600" %>
-      </div>
-
-      <div>
-        <%= f.label :current_password, class: "block text-sm font-medium text-gray-700" %>
-        <p class="text-xs text-gray-500">We need your current password to confirm changes</p>
-        <%= f.password_field :current_password, autocomplete: "current-password",
-                             class: "mt-1 block w-full rounded-xl border-0 bg-white px-3 py-2.5 text-gray-900
-                      ring-1 ring-inset ring-gray-300 placeholder:text-gray-400
-                      focus:outline-none focus:ring-2 focus:ring-indigo-600" %>
-      </div>
-
-      <%= f.submit "Update",
-                   class: "w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow
-                   hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2" %>
-    <% end %>
-  </div>
-
-  <div class="mt-8 rounded-xl border border-red-200 bg-red-50 p-4 text-center">
-    <h3 class="text-sm font-semibold text-red-700">Cancel my account</h3>
-    <p class="mt-1 text-sm text-red-600">Unhappy? This action is permanent.</p>
-    <div class="mt-3">
-      <%= button_to "Cancel my account",
-                    registration_path(resource_name),
-                    method: :delete,
-                    data: { turbo_confirm: "Are you sure?" },
-                    class: "w-full rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white shadow
-                    hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2" %>
+  <%# ── Profile header ──────────────────────────────────────────────────────── %>
+  <div class="flex items-center gap-4 mb-6">
+    <div class="w-14 h-14 flex-shrink-0 rounded-2xl bg-slate-700 flex items-center justify-center shadow-sm">
+      <span class="text-xl font-bold text-white">
+        <%= current_user.first_name.first&.upcase || current_user.email.first.upcase %>
+      </span>
+    </div>
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
+        <%= [current_user.first_name, current_user.last_name].compact_blank.join(" ").presence || "Your profile" %>
+      </h1>
+      <p class="text-sm text-gray-500 dark:text-gray-400"><%= current_user.email %></p>
     </div>
   </div>
 
-  <div class="mt-4 text-center">
-    <%= link_to "Back", root_path, class: "text-sm font-medium text-indigo-600 hover:text-indigo-500" %>
+  <%= form_with(model: resource, as: resource_name, url: registration_path(resource_name), method: :put,
+                class: "space-y-6") do |f| %>
+    <%= render "shared/partials/form_errors",
+               errors: resource.errors,
+               inline: %i[first_name last_name email time_zone current_password password password_confirmation] %>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+
+      <%# ── Left column (appearance + account details) ──────────────────────── %>
+      <div class="lg:col-span-2 space-y-6">
+
+        <%# Appearance %>
+        <% themes = [
+             # [value, label, outer (page-ish), inner (surface-ish), check colour]
+             ["light",   "Light",   "bg-gray-100",    "bg-white",       "text-gray-700"],
+             ["slate",   "Slate",   "bg-slate-900",   "bg-slate-700",   "text-white"],
+             ["zinc",    "Zinc",    "bg-zinc-900",    "bg-zinc-700",    "text-white"],
+             ["neutral", "Neutral", "bg-neutral-900", "bg-neutral-700", "text-white"],
+             ["stone",   "Stone",   "bg-stone-900",   "bg-stone-700",   "text-white"]
+           ] %>
+        <div class="rounded-xl border border-(--ui-border) bg-(--bg-surface) shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-(--ui-border)">
+            <h2 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Appearance</h2>
+          </div>
+          <div class="px-6 py-5">
+            <p class="text-sm font-medium text-gray-700 dark:text-gray-300">Theme</p>
+            <p class="text-xs text-gray-400 dark:text-gray-500 mt-0.5 mb-4">Pick a light or dark palette</p>
+            <div class="flex flex-wrap gap-4">
+              <% themes.each do |value, label, outer_class, inner_class, check_class| %>
+                <button type="button"
+                        data-action="click->base--theme#select"
+                        data-base--theme-target="swatch"
+                        data-base--theme-theme-param="<%= value %>"
+                        data-active="<%= current_user.theme == value %>"
+                        aria-label="<%= label %> theme"
+                        class="group flex flex-col items-center gap-1.5 cursor-pointer focus:outline-none">
+                  <span class="relative block w-14 h-14 rounded-xl shadow-sm ring-1 ring-black/10 dark:ring-white/10 transition outline-2 outline-offset-2 outline-transparent group-hover:outline-gray-300 dark:group-hover:outline-gray-600 group-data-[active=true]:outline-slate-500 <%= outer_class %>">
+                    <span class="absolute inset-2 rounded-md <%= inner_class %>">
+                      <span class="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-slate-500"></span>
+                    </span>
+                    <span class="absolute inset-0 flex items-center justify-center opacity-0 transition group-data-[active=true]:opacity-100 <%= check_class %>">
+                      <%= icon "check", class: "w-5 h-5 drop-shadow", stroke_width: 3 %>
+                    </span>
+                  </span>
+                  <span class="text-xs text-gray-500 dark:text-gray-400"><%= label %></span>
+                </button>
+              <% end %>
+            </div>
+          </div>
+        </div>
+
+        <%# Account details %>
+        <div class="rounded-xl border border-(--ui-border) bg-(--bg-surface) shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-(--ui-border)">
+            <h2 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Account details</h2>
+          </div>
+          <div class="px-6 py-5 space-y-4">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <%= f.label :first_name, class: "field-label" %>
+                <%= f.text_field :first_name, autocomplete: "given-name", placeholder: "John", class: "field-input" %>
+                <%= f.field_error(:first_name) %>
+              </div>
+              <div>
+                <%= f.label :last_name, class: "field-label" %>
+                <%= f.text_field :last_name, autocomplete: "family-name", placeholder: "Doe", class: "field-input" %>
+                <%= f.field_error(:last_name) %>
+              </div>
+            </div>
+
+            <div>
+              <%= f.label :email, class: "field-label" %>
+              <%= f.email_field :email, autocomplete: "email", class: "field-input" %>
+              <%= f.field_error(:email) %>
+              <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+                <p class="mt-1.5 text-xs text-amber-600 dark:text-amber-400">
+                  Awaiting confirmation for: <span class="font-medium"><%= resource.unconfirmed_email %></span>
+                </p>
+              <% end %>
+            </div>
+
+            <div>
+              <%= f.label :time_zone, "Time zone", class: "field-label" %>
+              <%= f.time_zone_select :time_zone, ActiveSupport::TimeZone.all, {}, class: "field-input" %>
+              <%= f.field_error(:time_zone) %>
+              <p class="field-hint">Dates and times are shown in this zone.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <%# ── Right column (password) ─────────────────────────────────────────── %>
+      <div class="lg:col-span-1">
+        <div class="rounded-xl border border-(--ui-border) bg-(--bg-surface) shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-(--ui-border)">
+            <h2 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Change password</h2>
+            <p class="text-xs text-gray-400 dark:text-gray-500 mt-0.5">Leave blank to keep current</p>
+          </div>
+          <div class="px-6 py-5 space-y-4">
+            <div>
+              <%= f.label :current_password, class: "field-label" %>
+              <%= f.password_field :current_password, autocomplete: "current-password", class: "field-input" %>
+              <%= f.field_error(:current_password) %>
+              <p class="field-hint">Required to confirm any changes</p>
+            </div>
+
+            <div>
+              <%= f.label :password, class: "field-label" %>
+              <%= f.password_field :password, autocomplete: "new-password", class: "field-input" %>
+              <%= f.field_error(:password) %>
+              <% if @minimum_password_length %>
+                <p class="field-hint"><%= @minimum_password_length %> characters minimum</p>
+              <% end %>
+            </div>
+
+            <div>
+              <%= f.label :password_confirmation, class: "field-label" %>
+              <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "field-input" %>
+              <%= f.field_error(:password_confirmation) %>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="flex gap-3">
+      <%= f.submit "Save Changes", class: "btn-primary" %>
+      <%= link_to "Cancel", root_path, class: "btn-muted" %>
+    </div>
+  <% end %>
+
+  <%# ── Danger zone ─────────────────────────────────────────────────────────── %>
+  <div class="mt-8 rounded-2xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/30 overflow-hidden">
+    <div class="px-6 py-4 border-b border-red-100 dark:border-red-900">
+      <h2 class="text-sm font-semibold text-red-700 dark:text-red-400">Danger zone</h2>
+    </div>
+    <div class="px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <p class="text-sm font-medium text-red-700 dark:text-red-400">Delete account</p>
+        <p class="text-xs text-red-500 dark:text-red-400/80 mt-0.5">This is permanent and cannot be undone.</p>
+      </div>
+      <%= button_to "Delete Account", registration_path(resource_name), method: :delete,
+            form: { data: {
+              controller: "base--confirm",
+              action: "submit->base--confirm#submit",
+              "base--confirm-title-value": "Delete your account?",
+              "base--confirm-text-value": "This is permanent and cannot be undone.",
+              "base--confirm-confirm-text-value": "Yes, Delete",
+              "base--confirm-intent-value": "danger",
+              "base--confirm-icon-value": "warning"
+            } },
+            class: "btn-outlined-danger" %>
+    </div>
   </div>
+
 </div>

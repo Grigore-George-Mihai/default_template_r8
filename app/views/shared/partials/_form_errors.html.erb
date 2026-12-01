@@ -1,0 +1,20 @@
+<%# locals: (errors:, inline: nil) %>
+<%# inline: attributes the form renders field_error for. Their messages stay under
+    the field, so the banner only points at them and lists the rest (hidden fields,
+    :base, …). Without inline: every message is listed. %>
+<% if errors.any? %>
+  <% inline_attrs = Array(inline) %>
+  <% other_messages = errors.reject { inline_attrs.include?(it.attribute) }.map(&:full_message) %>
+  <div class="rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 p-3 text-sm text-red-700 dark:text-red-200 space-y-1">
+    <% if inline_attrs.any? { errors.include?(it) } %>
+      <p>Please fix the highlighted fields below.</p>
+    <% end %>
+    <% if other_messages.any? %>
+      <ul class="list-disc list-inside space-y-1">
+        <% other_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    <% end %>
+  </div>
+<% end %>
