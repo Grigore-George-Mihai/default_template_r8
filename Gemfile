@@ -48,7 +48,7 @@ group :development, :test do
   # Rspec
   gem "factory_bot_rails"
   gem "faker"
-  gem "rspec-rails", "~> 8.0.2"
+  gem "rspec-rails", "~> 8.1.0"
 
   # Security
   gem "brakeman", require: false
