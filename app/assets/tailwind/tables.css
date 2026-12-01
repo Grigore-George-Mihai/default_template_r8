@@ -1,0 +1,12 @@
+/* ── Tables ─────────────────────────────────────────────────────────────────
+   The header cell style as one class, so a table only adds padding and
+   alignment: <th class="th px-4 py-3">. The header row carries
+   border-b border-(--ui-border), the body divide-y divide-(--ui-border).
+   A class rather than inherited utilities on <tr>: the browser's own
+   th { font-weight: bold } would win over an inherited font-semibold.
+   ─────────────────────────────────────────────────────────────────────────── */
+@layer components {
+  .th {
+    @apply text-xs font-semibold text-(--th-text) uppercase tracking-wide;
+  }
+}

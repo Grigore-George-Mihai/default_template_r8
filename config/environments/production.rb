@@ -46,13 +46,12 @@ Rails.application.configure do
   # Don't log any deprecations.
   config.active_support.report_deprecations = false
 
-  # Replace the default in-process memory cache store with a durable alternative.
-  config.cache_store = :solid_cache_store
+  # Rails.cache on the Redis accessory (Sidekiq and ActionCable use the same server, other dbs). No fetch default to
+  # raise on: the Docker build runs assets:precompile in production without it.
+  config.cache_store = :redis_cache_store, { url: ENV.fetch("REDIS_CACHE_URL", nil) }
 
   # Background jobs
   config.active_job.queue_adapter = :sidekiq
-  # config.active_job.queue_adapter = :solid_queue
-  # config.solid_queue.connects_to = { database: { writing: :queue } }
 
   # Route deliver_later mail to the `mailers` queue (load_defaults sets this to nil, i.e. the `default` queue).
   config.action_mailer.deliver_later_queue_name = :mailers

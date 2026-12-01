@@ -1,0 +1,73 @@
+/* Selects appear grey while the blank/All placeholder option is selected. */
+select:has(option[value=""]:checked) {
+  color: var(--color-gray-400);
+}
+html[data-theme]:not([data-theme="light"]) select:has(option[value=""]:checked) {
+  color: var(--color-gray-500);
+}
+
+/* Date-input calendar icon: the muted grey of the input text, white on dark palettes. */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.23);
+}
+html[data-theme]:not([data-theme="light"]) input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: brightness(0) invert(1);
+}
+
+/* ── Form fields ─────────────────────────────────────────────────────────────
+   Named component classes for form controls, mirroring buttons.css. One
+   source of truth for every form's labels, inputs, hints and errors.
+
+   .field-label         field label — block, text-sm, sits 1 unit above the input
+   .field-input         text / number / date / select / textarea / file input
+   .field-input-invalid modifier added alongside .field-input when the field has errors
+   .field-error         inline field error message below the input
+   .field-hint          muted help text below the input
+   .field-checkbox      checkbox input
+   .field-checkbox-label  <label> wrapping a .field-checkbox and its text, inline
+
+   Named .field-* rather than .form-* because @tailwindcss/forms already owns
+   .form-input / .form-select / … (class strategy) and the two would merge.
+   .field-input-invalid is added by the form builder
+   (config/initializers/form_builder.rb).
+   ─────────────────────────────────────────────────────────────────────────── */
+@layer components {
+  .field-label {
+    @apply block mb-1 text-sm font-medium text-gray-700 dark:text-gray-300;
+  }
+
+  .field-input {
+    @apply block w-full rounded-lg border border-gray-300 dark:border-gray-600
+           bg-(--bg-input) text-gray-900 dark:text-gray-100 placeholder:text-gray-400
+           px-3 py-2 text-sm
+           focus:outline-none focus:ring-2 focus:ring-slate-500;
+  }
+
+  /* .field-input's px-3 outranks the forms plugin's base-layer select padding,
+     so give the arrow its room back on every select. */
+  select.field-input {
+    @apply pr-10;
+  }
+
+  /* After .field-input so its border + focus ring win at equal specificity. */
+  .field-input-invalid {
+    @apply border-red-500 dark:border-red-500 focus:ring-red-500;
+  }
+
+  .field-error {
+    @apply mt-1 text-sm text-red-600;
+  }
+
+  .field-hint {
+    @apply mt-1 text-xs text-gray-500 dark:text-gray-400;
+  }
+
+  .field-checkbox {
+    @apply w-4 h-4 rounded border-gray-300 dark:border-gray-600 text-slate-600 focus:ring-slate-500;
+  }
+
+  .field-checkbox-label {
+    @apply inline-flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300
+           cursor-pointer select-none;
+  }
+}

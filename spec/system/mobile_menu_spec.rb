@@ -22,7 +22,7 @@ RSpec.describe "Mobile menu", :mobile, type: :system do
 
   it "signs out from the menu" do
     menu_button.click
-    click_link "Logout"
+    click_link "Sign out"
 
     expect(page).to have_current_path(new_user_session_path)
   end

@@ -1,0 +1,24 @@
+/* ── Icon buttons ───────────────────────────────────────────────────────────
+   Compact, icon-only ghost buttons for row actions in tables and lists.
+   Resting state is fully transparent; intent is signaled only on hover.
+
+   .btn-icon         neutral hover — Edit / Show
+   .btn-icon-danger  red hover     — Delete
+   ─────────────────────────────────────────────────────────────────────────── */
+@layer components {
+  .btn-icon {
+    @apply inline-flex items-center justify-center p-1.5 rounded-lg
+           text-gray-400
+           hover:bg-gray-100 dark:hover:bg-gray-700
+           hover:text-gray-600 dark:hover:text-gray-300
+           cursor-pointer transition;
+  }
+
+  .btn-icon-danger {
+    @apply inline-flex items-center justify-center p-1.5 rounded-lg
+           text-gray-400
+           hover:bg-red-50 dark:hover:bg-red-500/10
+           hover:text-red-700 dark:hover:text-red-300
+           cursor-pointer transition;
+  }
+}

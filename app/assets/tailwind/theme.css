@@ -1,0 +1,121 @@
+@theme {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  /* Text scale: one step up from Tailwind's defaults. */
+  --text-xs:   0.8125rem;  /* 13px (was 12px) */
+  --text-sm:   0.9375rem;  /* 15px (was 14px) */
+  --text-base: 1.0625rem;  /* 17px (was 16px) */
+  --text-lg:   1.1875rem;  /* 19px (was 18px) */
+  --text-xl:   1.3125rem;  /* 21px (was 20px) */
+  --text-2xl:  1.5625rem;  /* 25px (was 24px) */
+  --text-3xl:  1.9375rem;  /* 31px (was 30px) */
+}
+
+/* ── Theme tokens ────────────────────────────────────────────────────────────
+   Light values live in :root. Any non-light data-theme on <html>
+   (the user's choice, User#theme) applies the dark surface tokens, and the
+   palette (slate/zinc/neutral/stone) remaps --color-gray-* to that Tailwind
+   scale, so every gray-* utility follows it.
+   ────────────────────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: light;                  /* native widgets (scrollbars, selects) */
+  --bg-page:    var(--color-gray-50);   /* page / body background              */
+  --bg-surface: var(--color-white);     /* cards, panels, menus, dialogs       */
+  --bg-input:   var(--color-white);     /* text inputs, selects, textareas     */
+  --bg-muted:   var(--color-gray-100);  /* cancel buttons, code badges, chips  */
+  --bg-subtle:  var(--color-gray-50);   /* inner card sections, sub-panels     */
+  --ui-border:  var(--color-gray-100);  /* card borders, table dividers        */
+  --th-text:    var(--color-gray-700);  /* table header text                   */
+}
+
+/* Dark surface tokens — any non-light data-theme */
+html[data-theme]:not([data-theme="light"]) {
+  color-scheme: dark;                   /* flips native widgets to dark        */
+  --bg-page:    var(--color-gray-900);
+  --bg-surface: var(--color-gray-800);
+  --bg-input:   var(--color-gray-700);
+  --bg-muted:   var(--color-gray-700);
+  --bg-subtle:  var(--color-gray-800);
+  --ui-border:  var(--color-gray-700);
+  --th-text:    var(--color-gray-200);
+}
+
+/* Palette remaps: pick which neutral scale gray-* resolves to */
+html[data-theme="slate"] {
+  --color-gray-50:  var(--color-slate-50);
+  --color-gray-100: var(--color-slate-100);
+  --color-gray-200: var(--color-slate-200);
+  --color-gray-300: var(--color-slate-300);
+  --color-gray-400: var(--color-slate-400);
+  --color-gray-500: var(--color-slate-500);
+  --color-gray-600: var(--color-slate-600);
+  --color-gray-700: var(--color-slate-700);
+  --color-gray-800: var(--color-slate-800);
+  --color-gray-900: var(--color-slate-900);
+  --color-gray-950: var(--color-slate-950);
+}
+
+html[data-theme="zinc"] {
+  --color-gray-50:  var(--color-zinc-50);
+  --color-gray-100: var(--color-zinc-100);
+  --color-gray-200: var(--color-zinc-200);
+  --color-gray-300: var(--color-zinc-300);
+  --color-gray-400: var(--color-zinc-400);
+  --color-gray-500: var(--color-zinc-500);
+  --color-gray-600: var(--color-zinc-600);
+  --color-gray-700: var(--color-zinc-700);
+  --color-gray-800: var(--color-zinc-800);
+  --color-gray-900: var(--color-zinc-900);
+  --color-gray-950: var(--color-zinc-950);
+}
+
+html[data-theme="neutral"] {
+  --color-gray-50:  var(--color-neutral-50);
+  --color-gray-100: var(--color-neutral-100);
+  --color-gray-200: var(--color-neutral-200);
+  --color-gray-300: var(--color-neutral-300);
+  --color-gray-400: var(--color-neutral-400);
+  --color-gray-500: var(--color-neutral-500);
+  --color-gray-600: var(--color-neutral-600);
+  --color-gray-700: var(--color-neutral-700);
+  --color-gray-800: var(--color-neutral-800);
+  --color-gray-900: var(--color-neutral-900);
+  --color-gray-950: var(--color-neutral-950);
+}
+
+html[data-theme="stone"] {
+  --color-gray-50:  var(--color-stone-50);
+  --color-gray-100: var(--color-stone-100);
+  --color-gray-200: var(--color-stone-200);
+  --color-gray-300: var(--color-stone-300);
+  --color-gray-400: var(--color-stone-400);
+  --color-gray-500: var(--color-stone-500);
+  --color-gray-600: var(--color-stone-600);
+  --color-gray-700: var(--color-stone-700);
+  --color-gray-800: var(--color-stone-800);
+  --color-gray-900: var(--color-stone-900);
+  --color-gray-950: var(--color-stone-950);
+}
+
+/* ── Scrollbars ──────────────────────────────────────────────────────────────
+   Theme-aware via the --color-gray-* tokens, so every palette inherits them.
+   Standard properties first; ::-webkit-scrollbar is the fallback for Safari
+   < 18.2 / older Chromium.
+   ────────────────────────────────────────────────────────────────────────── */
+:root {
+  scrollbar-color: var(--color-gray-300) transparent;
+  scrollbar-width: thin;
+}
+
+html[data-theme]:not([data-theme="light"]) {
+  scrollbar-color: var(--color-gray-600) transparent;
+}
+
+::-webkit-scrollbar       { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-gray-300); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-gray-400); }
+
+html[data-theme]:not([data-theme="light"]) ::-webkit-scrollbar-thumb       { background: var(--color-gray-600); }
+html[data-theme]:not([data-theme="light"]) ::-webkit-scrollbar-thumb:hover { background: var(--color-gray-500); }

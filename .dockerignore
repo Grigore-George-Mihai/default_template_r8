@@ -64,4 +64,5 @@
 
 # Ignore LLM / AI tools.
 .claude/
-CLAUDE.md
+**/CLAUDE.md
+/coverage/
