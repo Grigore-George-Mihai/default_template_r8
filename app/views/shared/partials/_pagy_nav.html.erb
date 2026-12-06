@@ -1,0 +1,3 @@
+<%= render "shared/partials/count_footer",
+      from: pagy.from, to: pagy.to, count: pagy.count, noun: noun,
+      nav: (pagy.series_nav if pagy.pages > 1) %>

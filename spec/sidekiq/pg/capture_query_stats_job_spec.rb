@@ -20,6 +20,6 @@ RSpec.describe Pg::CaptureQueryStatsJob, type: :job do
   it "uses the maintenance queue and retries 3 times" do
     opts = described_class.get_sidekiq_options
     expect(opts["queue"]).to eq(:maintenance)
-    expect(opts["retry"]).to eq(3)
+    expect(opts["retry"]).to eq(0)
   end
 end

@@ -1,0 +1,7 @@
+<%# locals: (from:, to:, count:, noun:, nav: nil) %>
+<div class="px-5 py-3 border-t border-(--ui-border) flex items-center justify-between">
+  <p class="text-xs text-gray-500 dark:text-gray-400">
+    Showing <%= from %>–<%= to %> of <%= count %> <%= noun %>
+  </p>
+  <%== nav %>
+</div>

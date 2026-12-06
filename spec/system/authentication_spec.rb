@@ -2,20 +2,20 @@
 
 require "rails_helper"
 
-RSpec.describe "Authentication", type: :system do
+RSpec.describe "Authentication", :js, type: :system do
   let(:user) { create(:user) }
 
   def sign_in_with_form(user)
     visit new_user_session_path
     fill_in "Email", with: user.email
     fill_in "Password", with: user.password
-    click_button "Log in"
+    click_button "Sign In"
   end
 
   it "loads JavaScript on a visitor's first page (CSP nonce present)" do
     visit new_user_session_path
 
-    expect(page).to have_button("Log in")
+    expect(page).to have_button("Sign In")
     expect(page.evaluate_script("typeof window.Turbo")).to eq("object")
   end
 
@@ -35,7 +35,7 @@ RSpec.describe "Authentication", type: :system do
     expect(page).to have_css("[role=alert]")
 
     find("summary", text: "Account").click
-    click_link "Logout"
+    click_link "Sign out"
     expect(page).to have_current_path(new_user_session_path)
   end
 end

@@ -1,0 +1,15 @@
+/* ── SweetAlert2 ──────────────────────────────────────────────────────────────
+   The popup gets a border so it reads as a panel above the dimmed page rather
+   than blending into it (its background is --bg-surface, set by swalTheme in
+   controllers/application_controller.js): the card border on light, a stronger gray-600 on every dark
+   palette, where gray-700 on the gray-800 surface is too faint. The vendored .all
+   build injects its CSS at runtime and defines --swal2-border on :root; declaring
+   it on the popup itself wins regardless of load order.
+   ──────────────────────────────────────────────────────────────────────────── */
+.swal2-popup {
+  --swal2-border: 1px solid var(--ui-border);
+}
+
+html[data-theme]:not([data-theme="light"]) .swal2-popup {
+  --swal2-border: 1px solid var(--color-gray-600);
+}
