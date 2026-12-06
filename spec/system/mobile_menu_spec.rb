@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Mobile menu", :mobile, type: :system do
+RSpec.describe "Mobile menu", :js, :mobile, type: :system do
   let(:user) { create(:user) }
   let(:menu_button) { find("summary", text: "Open main menu", visible: :all) }
 

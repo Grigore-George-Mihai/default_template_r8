@@ -5,7 +5,7 @@ export default class extends ApplicationController {
   #timer = null
 
   connect() {
-    this.#timer = setTimeout(() => this.close(), 3000)
+    this.#timer = setTimeout(() => this.close(), 1500)
   }
 
   disconnect() {

@@ -1,10 +1,6 @@
 # frozen_string_literal: true
 
 module ApplicationHelper
-  NAV_LINK_ACTIVE = "bg-gray-100 dark:bg-white/15 text-gray-900 dark:text-white"
-  NAV_LINK_IDLE = "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 " \
-                  "hover:text-gray-900 dark:hover:text-white"
-
   def tailwind_class_for(flash_type)
     {
       success: "bg-green-100 border-green-400 text-green-800 dark:bg-green-900 dark:border-green-700 dark:text-green-300",
@@ -17,12 +13,24 @@ module ApplicationHelper
             "bg-gray-100 border-gray-400 text-gray-800 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300")
   end
 
-  # Header link classes, highlighted when the current controller is one of `controllers` (controller_path, e.g.
-  # "admin/users"). :menu is a row in a dropdown, :default a top-level header link or <summary>.
   def nav_link_class(*controllers, variant: :default)
-    active = controllers.map(&:to_s).include?(controller_path)
-    base = variant == :menu ? "block px-3 py-2" : "px-3 py-1.5"
-    "#{base} rounded-lg text-sm font-medium transition #{active ? NAV_LINK_ACTIVE : NAV_LINK_IDLE}"
+    active = controllers.map(&:to_s).include?(controller_name)
+    case variant
+    when :menu
+      base = "block rounded-lg px-3 py-2 text-sm font-medium transition"
+      if active
+        "#{base} bg-gray-100 dark:bg-white/15 text-gray-900 dark:text-white"
+      else
+        "#{base} text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-gray-900 dark:hover:text-white"
+      end
+    else
+      base = "rounded-lg px-3 py-1.5 text-sm font-medium transition"
+      if active
+        "#{base} bg-gray-100 dark:bg-white/15 text-gray-900 dark:text-white"
+      else
+        "#{base} text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-gray-900 dark:hover:text-white"
+      end
+    end
   end
 
   # Extra options (e.g. `data:`) pass through to link_to.
@@ -36,8 +44,8 @@ module ApplicationHelper
     tag.span label, class: "inline-flex items-center rounded-full #{css} #{color}"
   end
 
-  # Header dropdowns as label => [[link label, path, controller_path], …], e.g.
-  # { "Reports" => [["Sales", sales_reports_path, "reports/sales"]] }. The desktop and mobile menus both render from
+  # Header dropdowns as label => [[link label, path, controller_name], …], e.g.
+  # { "Reports" => [["Sales", sales_reports_path, :sales]] }. The desktop and mobile menus both render from
   # this, and a dropdown is highlighted when the current page is one of its links.
   def nav_menus
     {}

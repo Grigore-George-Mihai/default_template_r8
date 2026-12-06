@@ -32,19 +32,19 @@ RSpec.describe ApplicationHelper, type: :helper do
   end
 
   describe "#nav_link" do
-    before { allow(helper).to receive(:controller_path).and_return("home") }
+    before { allow(helper).to receive(:controller_name).and_return("home") }
 
     it "highlights the link when the current controller is one of its controllers" do
-      link = helper.nav_link("Home", "/", controller: %w[home dashboards])
+      link = helper.nav_link("Home", "/", controller: %i[home dashboards])
 
-      expect(link).to include('href="/"', ApplicationHelper::NAV_LINK_ACTIVE)
+      expect(link).to include('href="/"', "bg-gray-100 dark:bg-white/15 text-gray-900")
     end
 
     it "leaves other links plain, as dropdown rows with variant: :menu" do
-      link = helper.nav_link("Profile", "/users/edit", controller: "devise/registrations", variant: :menu)
+      link = helper.nav_link("Profile", "/users/edit", controller: :registrations, variant: :menu)
 
-      expect(link).to include("block px-3 py-2", "hover:bg-gray-100")
-      expect(link).not_to include(ApplicationHelper::NAV_LINK_ACTIVE)
+      expect(link).to include("block rounded-lg px-3 py-2", "hover:bg-gray-100")
+      expect(link).not_to include("dark:bg-white/15")
     end
   end
 

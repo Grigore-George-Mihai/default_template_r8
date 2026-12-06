@@ -141,10 +141,14 @@ when you only need columns or a boolean.
 | manual rebuild of a hash | `transform_values` / `transform_keys` | |
 | `h.merge(other_hash)` in a hash literal | `**other_hash` inside the literal | composes row/attribute builders (`**timestamps, **owner`) |
 
-**Hash shorthand:** `rubocop-rails-suite` sets `Style/HashSyntax:
-EnforcedShorthandSyntax: either`, and both forms are fine (`Result.new(queued:, busy:)`
-and `user: user`). Don't flag either form in audits. Within one call, don't mix them
-for no reason.
+**House style: explicit `key: value` pairs.** Don't use Ruby 3.1 value-omission
+shorthand (`{ foo: }`, `f(year:)`) — always write the value out (`{ foo: foo }`),
+and never flag explicit pairs in audits as a shorthand opportunity. RuboCop
+enforces it (`Style/HashSyntax: EnforcedShorthandSyntax: never` in
+`.rubocop.yml`), so `bin/rubocop -a` rewrites any shorthand that slips into
+Ruby files — but RuboCop doesn't lint ERB, so views need a manual check (grep
+`app/views` for `\w+:,` / `\w+: %>`). (Required keyword args in `def` signatures — `def initialize(user:)` — are
+unrelated syntax, not omission.)
 
 ## Numeric
 

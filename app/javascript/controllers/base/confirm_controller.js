@@ -1,24 +1,34 @@
 import ApplicationController from "controllers/application_controller"
 
-// SweetAlert2 confirm before a form submits (instead of data-turbo-confirm). Mount on the <form>:
-//   form: { data: { controller: "base--confirm", action: "submit->base--confirm#submit",
-//                   "base--confirm-title-value": "…", "base--confirm-text-value": "…",
-//                   "base--confirm-confirm-text-value": "Delete", "base--confirm-intent-value": "danger" } }
+// Generic confirm dialog for form submissions.
+// Mount on the <form> element (use button_to's form: option).
 //
-// Values: title, text, confirmText (default "Confirm"), intent ("primary" or "danger"),
-// icon (question | warning | error, default question).
+// Values:
+//   title        - Dialog heading
+//   text         - Subtext below the heading
+//   confirmText  - Confirm button label (default: "Confirm")
+//   intent       - "primary" (default) or "danger" — resolves the confirm
+//                  button color from CSS vars (--color-slate-700 / --color-red-600)
+//                  so it tracks themes. Pass "danger" for destructive actions.
+//   confirmColor - Explicit hex override; takes precedence over intent.
+//   icon         - SweetAlert icon: question | warning | error (default: question)
+
 export default class extends ApplicationController {
   static values = {
-    title:       String,
-    text:        String,
-    confirmText: { type: String, default: "Confirm" },
-    intent:      { type: String, default: "primary" },
-    icon:        { type: String, default: "question" },
+    title:        String,
+    text:         String,
+    confirmText:  { type: String, default: "Confirm" },
+    intent:       { type: String, default: "primary" },
+    confirmColor: String,
+    icon:         { type: String, default: "question" },
   }
 
   #confirmed = false
 
   connect() {
+    // Reconnect-safety re-init (js-idioms lifecycle hygiene): today the flag
+    // is only ever true inside the synchronous requestSubmit() window, but
+    // this shared controller must not depend on that staying true.
     this.#confirmed = false
   }
 
@@ -28,16 +38,18 @@ export default class extends ApplicationController {
     event.preventDefault()
 
     const isConfirmed = await this.confirm({
-      title:       this.titleValue,
-      text:        this.textValue,
-      icon:        this.iconValue,
-      confirmText: this.confirmTextValue,
-      intent:      this.intentValue,
+      title:        this.titleValue,
+      text:         this.textValue,
+      icon:         this.iconValue,
+      confirmText:  this.confirmTextValue,
+      intent:       this.intentValue,
+      confirmColor: this.confirmColorValue,
     })
 
     if (isConfirmed) {
-      // requestSubmit re-fires submit synchronously; the flag lets it through, then re-arms, since a page that
-      // answers with a Turbo Stream doesn't reload and the next click must ask again.
+      // requestSubmit re-fires the submit event synchronously; the flag lets it
+      // through, then re-arms — pages using enqueued_response never reload, so a
+      // sticky flag would make every later click submit with no dialog.
       this.#confirmed = true
       this.element.requestSubmit()
       this.#confirmed = false

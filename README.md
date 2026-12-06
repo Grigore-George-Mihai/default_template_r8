@@ -113,7 +113,7 @@ bin/rails db:seed      # Loads seed data
 - In production, Kamal runs Sidekiq as the `job` role and Redis as the `redis` accessory (`config/deploy.yml`). Boot the accessory once with `bin/kamal accessory boot redis`.
 
 #### Jobs talking to open pages
-ActionCable runs on Redis, so a Sidekiq job can reach the user's open pages through `JobNotifier` (`app/lib/job_notifier.rb`): `JobNotifier.toast(user, message:, type:)` shows a toast, and `JobNotifier.refresh(stream)` reloads every page that `turbo_stream_from` that stream. A controller action that starts a job answers with `enqueued_response(message, fallback:)`, which shows a toast without redirecting, so the page keeps its subscription for the job's result.
+ActionCable runs on Redis, so a Sidekiq job can reach the user's open pages through `JobNotifier` (`app/lib/job_notifier.rb`): `JobNotifier.toast(user, message:, type:)` shows a toast, and `JobNotifier.refresh(user, scope:)` reloads every page that `turbo_stream_from current_user, :<scope>`. A controller action that starts a job answers with `enqueued_response(message, fallback:)`, which shows a toast without redirecting, so the page keeps its subscription for the job's result.
 
 ---
 

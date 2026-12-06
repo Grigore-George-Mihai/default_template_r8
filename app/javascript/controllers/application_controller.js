@@ -70,7 +70,8 @@ export default class ApplicationController extends Controller {
     return { ok: response.ok, status: response.status, data }
   }
 
-  // The one SweetAlert2 entry point: adds the Cancel button and swalTheme(intent); `options` win over the theme.
+  // The one SweetAlert2 entry point: adds the Cancel button and swalTheme(intent); `options` win over the theme
+  // (confirm()'s confirmColor relies on that).
   // A preConfirm gets the confirm-button spinner while its promise is pending.
   dialog({ intent = "primary", didOpen, ...options } = {}) {
     return Swal.fire({
@@ -102,9 +103,17 @@ export default class ApplicationController extends Controller {
     return false
   }
 
-  // Confirm dialog; resolves to true iff the user confirmed. The title goes in as text (titleText), not HTML.
-  async confirm({ title, text, icon = "question", confirmText = "Confirm", intent = "primary" } = {}) {
-    const { isConfirmed } = await this.dialog({ titleText: title, text, icon, intent, confirmButtonText: confirmText })
+  // Confirm dialog; resolves to true iff the user confirmed. Pass intent "danger" for destructive actions, or an
+  // explicit confirmColor hex to override the intent colour. The title goes in as text (titleText), not HTML.
+  async confirm({ title, text, icon = "question", confirmText = "Confirm", intent = "primary", confirmColor } = {}) {
+    const { isConfirmed } = await this.dialog({
+      titleText: title,
+      text,
+      icon,
+      intent,
+      confirmButtonText: confirmText,
+      ...(confirmColor ? { confirmButtonColor: confirmColor } : {}),
+    })
     return isConfirmed
   }
 

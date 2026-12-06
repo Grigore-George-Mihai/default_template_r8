@@ -38,7 +38,7 @@ request specs cover. Gotchas:
   associations back with `.reload`.
 - Wait on something the response causes (a path, a toast, a re-rendered error) before
   asserting on the DB — `have_no_css` passes before the request finishes.
-- Chrome 158 needs `spec/support/capybara_chrome_reset_patch.rb` (why and when to
+- Chrome 158 needs `spec/support/capybara_chrome_reset_fix.rb` (why and when to
   delete it: the comment in that file).
 
 ## Bullet

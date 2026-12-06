@@ -4,7 +4,7 @@ module Pg
   class CaptureQueryStatsJob
     include Sidekiq::Job
 
-    sidekiq_options queue: :maintenance, retry: 3
+    sidekiq_options queue: :maintenance, retry: 0
 
     def perform
       PgHero.capture_query_stats

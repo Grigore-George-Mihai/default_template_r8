@@ -84,8 +84,9 @@ All controllers extend `ApplicationController`, not `Controller` directly. It pr
   `Swal.fire`'s promise.
 - `invalid(message)` — for a dialog's `preConfirm`: shows `message` inside the dialog
   and keeps it open (`return this.invalid("...")`).
-- `confirm({ title, text, icon, confirmText, intent })` — yes/no confirm gate over
-  `dialog()`, returns `Promise<boolean>`.
+- `confirm({ title, text, icon, confirmText, intent, confirmColor })` — yes/no
+  confirm gate over `dialog()`, returns `Promise<boolean>`. `confirmColor`
+  overrides the intent color.
 - `swalTheme(intent)` — the theme block `dialog()` applies; not called directly.
 - `toast(message, type)` — clones a `<template data-toast-template-type="<type>">` from
   the layout into `#toasts`. Types match the flash helper: `success` / `notice` /
@@ -97,7 +98,7 @@ controller) the first time a controller needs it.
 
 **Toast styling — single source of truth.** All toasts (Rails flash, `JobNotifier`
 broadcasts, JS call sites) render through `shared/_toast.html.erb`, which mounts
-`base--flash` (close button, 3 s auto-dismiss) and takes its colours from
+`base--flash` (close button, 1.5s auto-dismiss) and takes its colours from
 `tailwind_class_for(type)` (`application_helper.rb`), dark-mode aware. `#toasts` in the
 layout is the visible top-right stack (`top-16`, under the sticky header). It is
 `data-turbo-permanent`, so a toast still on screen survives a Turbo body swap. Its
@@ -125,7 +126,8 @@ In-page UI that isn't a dialog (dropdowns, filters, a side panel) stays in the p
   `confirmButtonColor` from `--color-slate-700` (primary, default) or `--color-red-600`
   (danger) with hex fallbacks for the boot window, plus dark-mode `background` /
   `color` from `--bg-surface` / `--color-gray-100`. The popup border is CSS, in
-  `app/assets/tailwind/sweetalert.css`. Never hard-code a `confirmButtonColor` hex.
+  `app/assets/tailwind/sweetalert.css`. Options win over the theme; never hard-code a
+  `confirmButtonColor` / `confirmColor` hex unless you need a one-off color.
 - **Dialog bodies are ERB `<template>`s, never HTML strings.** The body is a
   `<template>` target in the view; its single root element uses the app's form classes
   (`text-left` wrapper, `.field-label` / `.field-input`), never `swal2-input` or inline

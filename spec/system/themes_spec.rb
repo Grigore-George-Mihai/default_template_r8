@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Themes", type: :system do
+RSpec.describe "Themes", :js, type: :system do
   def select_theme(theme)
     find("button[data-base--theme-theme-param='#{theme}']").click
   end

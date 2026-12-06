@@ -38,7 +38,7 @@ are noise — drop them entirely.
    - **FactoryBot errors**: name the factory and the failing attribute/association.
    - **Bullet `UnoptimizedQueryError`**: name the model and association it reported.
    - **System spec / Chrome errors** (Selenium, `Storage.clearDataForOrigin`, `* is not a
-     valid URL`): note whether `spec/support/capybara_chrome_reset_patch.rb` is still
+     valid URL`): note whether `spec/support/capybara_chrome_reset_fix.rb` is still
      loaded and the installed Chrome version if the output shows it.
    - **Redis connection errors** (`Redis::CannotConnectError`): say the local Redis
      isn't reachable.

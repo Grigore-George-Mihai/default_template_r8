@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Authentication", type: :system do
+RSpec.describe "Authentication", :js, type: :system do
   let(:user) { create(:user) }
 
   def sign_in_with_form(user)

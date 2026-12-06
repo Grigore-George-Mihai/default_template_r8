@@ -18,19 +18,19 @@ skill; theming, the slate accent and `dark:` pairs are in the root `CLAUDE.md`.
   Add an icon by copying its SVG there, not by inlining it in a view.
 - **Nav helpers:** `nav_link` builds the `<a>` with active state; `nav_link_class`
   returns just the class string, for `<summary>` dropdown triggers that can't be `<a>`
-  tags (it accepts several controllers). Both key off `controller_path`. Never use
-  `controller_name` / `controller_path` inline in views for nav state. Dropdowns are
+  tags (it accepts several controllers). Both key off `controller_name` (`:registrations`,
+  not `"devise/registrations"`). Never use `controller_name` / `controller_path` inline in views for nav state. Dropdowns are
   `<details name="nav-menu">` closed by `base--nav-dropdown`; the data dropdowns come
-  from `nav_menus` (label => `[[link, path, controller_path], …]`), rendered for desktop and mobile, so a new
+  from `nav_menus` (label => `[[link, path, controller_name], …]`), rendered for desktop and mobile, so a new
   page's link is one entry there; admin links come from `admin_tool_links`.
 - **Confirms** use `base--confirm` on the form (SweetAlert2; never
   `data-turbo-confirm` — the rest of the dialog rules are in `js-idioms`):
   `form: { data: { controller: "base--confirm", action: "submit->base--confirm#submit", "base--confirm-title-value": "...", "base--confirm-text-value": "...", "base--confirm-confirm-text-value": "Delete", "base--confirm-icon-value": "warning" } }`.
   Destructive actions add `"base--confirm-intent-value": "danger"`.
 - **User-entered text is untrusted.** Let ERB escape it, never `raw` / `html_safe`.
-- **Turbo:** a page that a job updates subscribes with `turbo_stream_from` the stream
-  the job refreshes and declares `turbo_refreshes_with method: :morph, scroll: :preserve`
-  (`JobNotifier.refresh(stream)`). A panel that loads on click is a `turbo_frame_tag`
+- **Turbo:** a page that a job updates subscribes with `turbo_stream_from current_user, :<scope>`
+  and declares `turbo_refreshes_with method: :morph, scroll: :preserve`; the job calls
+  `JobNotifier.refresh(user, scope: :<scope>)`. A panel that loads on click is a `turbo_frame_tag`
   the link targets (`data: { turbo_frame: "details_panel" }`).
 
 ## Tables + pagination

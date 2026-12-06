@@ -1,5 +1,5 @@
 <%# Sticky header: each <details name="nav-menu"> is a dropdown (the browser keeps one open), and
-    base--nav-dropdown closes them on a click outside. Links go through nav_link / nav_link_class for the active state. %>
+    base--nav-dropdown closes them on a click outside. Links go through nav_link / nav_link_class for the active state (by controller_name). %>
 <header class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md border-b border-(--ui-border) sticky top-0 z-30"
         data-controller="base--nav-dropdown" data-action="click@document->base--nav-dropdown#closeOutside">
   <%# Same box as <main> (2xl); pages sit in a narrower tier inside it. %>
@@ -12,7 +12,7 @@
 
       <% if user_signed_in? %>
         <div class="hidden md:flex items-center gap-1">
-          <%= nav_link "Home", root_path, controller: "home" %>
+          <%= nav_link "Home", root_path, controller: :home %>
           <% nav_menus.each do |menu, links| %>
             <details name="nav-menu" class="relative" data-base--nav-dropdown-target="menu">
               <summary class="list-none cursor-pointer select-none inline-flex items-center gap-1.5
@@ -48,13 +48,13 @@
 
           <details name="nav-menu" class="relative" data-base--nav-dropdown-target="menu">
             <summary class="list-none cursor-pointer select-none inline-flex items-center gap-1.5
-                            <%= nav_link_class('devise/registrations') %>">
+                            <%= nav_link_class(:registrations) %>">
               Account
               <%= icon "chevron-down", class: "w-3 h-3 text-gray-400" %>
             </summary>
             <div class="absolute right-0 mt-1.5 w-48 max-w-[calc(100vw-1rem)] rounded-xl bg-(--bg-surface) shadow-lg ring-1 ring-black/8 dark:ring-white/10 overflow-hidden z-20">
               <ul class="py-1 text-sm">
-                <li><%= nav_link "Profile", edit_user_registration_path, controller: "devise/registrations", variant: :menu %></li>
+                <li><%= nav_link "Profile", edit_user_registration_path, controller: :registrations, variant: :menu %></li>
                 <li class="border-t border-(--ui-border) mt-1 pt-1">
                   <%= link_to "Sign out", destroy_user_session_path,
                         class: "block rounded-lg px-3 py-2 text-sm font-medium transition text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950",
@@ -72,7 +72,7 @@
             <%= icon "menu", class: "w-5 h-5 text-gray-600 dark:text-gray-300" %>
           </summary>
           <div class="absolute left-0 right-0 top-14 bg-(--bg-surface) border-b border-(--ui-border) shadow-sm z-20 px-4 py-3 space-y-1">
-            <%= nav_link "Home", root_path, controller: "home", variant: :menu %>
+            <%= nav_link "Home", root_path, controller: :home, variant: :menu %>
             <% nav_menus.each do |menu, links| %>
               <div class="rounded-lg border border-(--ui-border) overflow-hidden">
                 <p class="px-3 py-1.5 text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide"><%= menu %></p>
@@ -90,7 +90,7 @@
               </div>
             <% end %>
             <div class="border-t border-(--ui-border) pt-2 mt-2 space-y-1">
-              <%= nav_link "Profile", edit_user_registration_path, controller: "devise/registrations", variant: :menu %>
+              <%= nav_link "Profile", edit_user_registration_path, controller: :registrations, variant: :menu %>
               <%= link_to "Sign out", destroy_user_session_path,
                     class: "block rounded-lg px-3 py-2 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950",
                     data: { turbo_method: :delete } %>

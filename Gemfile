@@ -8,7 +8,11 @@ gem "propshaft"
 gem "puma", ">= 5.0"
 gem "rails", "~> 8.1.1"
 gem "rails_icons"
-gem "redis"
+# redis 6.x hard-pins one exact redis-client version (6.1.1 → 0.31.0), which must
+# match the redis-client Sidekiq resolves — check both on every redis bump.
+# ActionCable (8.1.4+) allows redis < 7. Test uses the :test cable adapter, so
+# specs can't catch adapter breakage — smoke-test a job toast in dev after bumping.
+gem "redis", "~> 6.1"
 gem "stimulus-rails"
 gem "thruster", require: false
 gem "turbo-rails"

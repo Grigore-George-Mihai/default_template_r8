@@ -11,7 +11,7 @@ class ApplicationController < ActionController::Base
   allow_browser versions: :modern
   stale_when_importmap_changes
 
-  add_flash_types :primary, :secondary, :success, :error, :warning, :danger, :info
+  add_flash_types :success, :error, :warning, :info
 
   helper_method :toast_stream
 
